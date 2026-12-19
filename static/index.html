@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HavaKarnesi | Akıllı Hava Kalitesi</title>
+<meta name="claude:search" content="HavaKarnesi, sınıf, kütüphane, tuvalet, ofis ve toplantı odası gibi mekanların hava kalitesini ölçüp 15 dakika sonrasını tahmin eden, fanı otomatik açan ve rapor üreten akıllı bina sitesi. Oda ekleme, ısı haritası, tahmin doğruluğu, fan etkisi, enerji tasarrufu, otomatik öneriler ve rapor içerir. Hava kalitesi izleme panosuna benzer.">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--line:#e2e9e5;--tx:#12261d;--mut:#66756e;--acc:#0f6b45;--acc2:#0284c7;--ok:#16a34a;--mid:#d97706;--bad:#dc2626;--b1:#e3f3ea;--soft:#eef5f1;--btnt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1511;--card:#131e19;--line:#24362f;--tx:#e6f0ea;--mut:#8fa69b;--acc:#34d399;--acc2:#38bdf8;--b1:#14312a;--soft:#101b17;--btnt:#04130d}}
+:root[data-theme="dark"]{--bg:#0c1511;--card:#131e19;--line:#24362f;--tx:#e6f0ea;--mut:#8fa69b;--acc:#34d399;--acc2:#38bdf8;--b1:#14312a;--soft:#101b17;--btnt:#04130d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--card);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}
+.mark{width:42px;height:42px;border-radius:12px;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:22px}
+.brand b{font-size:18px;display:block;line-height:1.2}.brand small{color:var(--mut);font-size:12px}
+.side nav a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;color:var(--tx);cursor:pointer;font-weight:500;border:1px solid transparent}
+.side nav a:hover{background:var(--soft)}
+.side nav a.on{background:var(--b1);color:var(--acc);font-weight:700;border-color:var(--line)}
+.cnt{margin-left:auto;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px;color:var(--tx)}
+.aktbox{margin-top:auto;background:var(--b1);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px}
+.aktbox small{color:var(--mut);letter-spacing:.5px;font-weight:700;font-size:11px}.aktbox b{display:block;font-size:16px}
+.mode{color:var(--mid);font-size:12.5px;padding:2px 6px}
+.wrap{min-width:0}
+.topb{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:20px 28px 14px;background:var(--card);border-bottom:1px solid var(--line);padding-top:calc(20px + env(safe-area-inset-top,0px))}
+.topb h1{margin:0;font-size:24px}.topb p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+main{padding:20px 28px 50px;max-width:1500px}
+.page{display:none;gap:16px}.page.on{display:grid}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.card h2{margin:0 0 4px;font-size:19px}
+.hint{color:var(--mut);font-size:13px;margin:0 0 12px}
+.info{background:var(--b1);border-radius:12px;padding:9px 13px;font-size:13px;color:var(--mut);margin:12px 0 0}
+.rooms{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:8px 15px;cursor:pointer;font:inherit;font-size:13.5px;text-decoration:none;display:inline-block}
+.btn.on{background:var(--b1);color:var(--acc);border-color:var(--acc);font-weight:700}
+.btn.p{background:var(--acc);color:var(--btnt);border-color:transparent;font-weight:700}
+.simdi{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sico{width:48px;height:48px;border-radius:14px;background:var(--b1);display:flex;align-items:center;justify-content:center;font-size:24px}
+.simdi small{color:var(--mut);font-weight:700;letter-spacing:.4px;font-size:12px}.simdi b{display:block;font-size:17px;margin-top:2px}.mut2{color:var(--mut);font-size:13px}
+.hero{border-left:5px solid var(--acc)}
+.hero h1{margin:6px 0 4px;font-size:25px}.hero p{margin:0;color:var(--mut)}
+.hrow{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.gr{width:84px;height:84px;border-radius:22px;background:var(--b1);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:900}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.step{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.step b{display:block;font-size:12px;color:var(--mut);letter-spacing:.4px}.step span{font-size:22px;font-weight:800;color:var(--acc2);font-family:ui-monospace,Consolas,monospace}.step em{display:block;font-style:normal;font-size:12px;color:var(--mut)}
+.g{display:grid;gap:14px}.g6{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.k b{font-size:26px;display:block;color:var(--acc2);font-family:ui-monospace,Consolas,monospace}.k span{color:var(--mut);font-size:13px}
+.m{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.m .t{font-weight:700;margin-bottom:4px}.m .n{font-size:32px;font-weight:800;line-height:1.1;font-family:ui-monospace,Consolas,monospace;color:var(--acc2)}.m p{margin:8px 0 0;color:var(--mut);font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:800}
+.p0{background:#16a34a22;color:var(--ok)}.p1{background:#f59e0b26;color:var(--mid)}.p2{background:#ef444424;color:var(--bad)}.pw{background:#0284c71f;color:var(--acc2)}
+.rec{display:flex;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);margin:9px 0;align-items:flex-start}
+.rec i{font-style:normal;font-size:24px}.rec b{display:block}.rec span{color:var(--mut);font-size:13.5px}
+.rep{background:var(--soft);border:1px dashed var(--acc);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:14.5px}
+.heat{display:grid;gap:3px;font-size:11px;color:var(--mut);overflow:auto}
+.heat .c{height:24px;border-radius:5px;min-width:15px}.heat .l{white-space:nowrap;padding-right:8px;display:flex;align-items:center}
+.bar{display:grid;grid-template-columns:150px 1fr 130px;gap:10px;align-items:center;margin:9px 0}
+.bar .t{height:12px;background:var(--soft);border-radius:8px;overflow:hidden}.bar .t i{display:block;height:100%;border-radius:8px}
+.rc{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);cursor:pointer}
+.rc.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.rh{display:flex;justify-content:space-between;align-items:center}.rh b{font-size:17px}.gl{font-size:28px;font-weight:900}
+.rc small{color:var(--mut)}.tags{display:flex;gap:6px;margin:8px 0}
+.rm{display:flex;justify-content:space-between;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--mut)}
+.pb{height:6px;background:var(--soft);border-radius:4px;margin-top:8px}.pb i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.rc.add{border-style:dashed;text-align:center;display:flex;flex-direction:column;justify-content:center;color:var(--mut);font-size:26px}.rc.add b{font-size:15px;color:var(--tx)}.rc.add small{font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);position:sticky;top:0;background:var(--card)}
+.sc{overflow:auto;max-height:380px}
+.form{display:none;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding:12px;border:1px dashed var(--acc);border-radius:14px}
+input,select{font:inherit;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx)}
+.banner{display:none;background:#f59e0b24;border:1px solid var(--mid);color:var(--mid);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+svg text{fill:var(--mut);font-size:11px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:6px}.lg i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+code{background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+.gls dt{font-weight:700;margin-top:14px}.gls dd{margin:2px 0 0;color:var(--mut)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.side nav{display:flex;flex-wrap:wrap}.aktbox,.mode,.brand small{display:none}.topb,main{padding-left:16px;padding-right:16px}.bar{grid-template-columns:100px 1fr 100px}}
+@media print{.side,.tools{display:none}.app{display:block}.page{display:grid!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="brand"><span class="mark">🍃</span><div><b>HavaKarnesi</b><small>Akıllı Hava &amp; Rapor Paneli</small></div></div>
+<nav><a data-p="genel" class="on">▦ Genel Bakış</a><a data-p="odalar">🏫 Odalar &amp; Ölçüm <span class="cnt" id="odaSay">0</span></a><a data-p="oneri">✅ Öneriler &amp; Görevler</a><a data-p="analiz">📈 Analiz &amp; Tablolar</a><a data-p="rapor">📄 Rapor Merkezi</a><a data-p="sozluk">❓ Sözlük &amp; Rehber</a></nav>
+<div class="aktbox" id="aktbox"></div>
+<div class="mode" id="mode"></div>
+<button class="btn" id="tema">🌙 Koyu / Açık Tema</button>
+</aside>
+<div class="wrap">
+<header class="topb"><div><h1 id="ptitle">Genel Bakış</h1><p id="psub">XIAO ESP32 · MQ-135 · 5V Fan · Anlık izleme, öneriler ve raporlama</p></div>
+<div class="tools"><span id="zaman"></span><label class="mut2">Oda:</label><select id="sel"></select><button class="btn p" id="yeni">+ Yeni Oda Ekle</button><button class="btn" id="yaz">🖨 Rapor Yazdır / PDF</button></div></header>
+<main>
+<div class="banner" id="banner">Örnek veri gösteriliyor: sunucuya bağlanılamadı (tasarım önizlemesi). Gerçek veri için bu dosyayı sunucunun static/index.html dosyası olarak kullan ve siteyi http://localhost:8000 adresinden aç.</div>
+
+<section class="page on" id="p-genel">
+<div class="card simdi" id="simdi"></div>
+<div class="card hero" id="hero"></div>
+<div class="g g4" id="akilli"></div>
+<div><h2 style="margin:6px 0 2px">Odalar Özeti</h2><p class="hint">İncelemek veya ölçüm odası yapmak için bir kart seç. Yeni cihaz almadan birden çok oda ekleyebilirsin.</p><div class="g g4" id="odalar"></div></div>
+<div class="card"><h2>📈 Hava indeksi ve eşik çizgileri</h2><p class="hint">İndeks 1.0 temiz havadır. Yükseldikçe hava kötüleşir.</p><div id="gSeri"></div>
+<div class="lg"><span><i style="background:var(--acc2)"></i>Ölçülen indeks</span><span><i style="background:var(--mut)"></i>15 dk sonrası tahmin</span><span><i style="background:#2dd4bf"></i>Fanın çalıştığı süre</span></div>
+<div class="info">ℹ️ Mavi çizgi ölçülen değerdir. Kesikli çizgi sistemin 15 dakika sonrası tahminidir. Yeşil bant iyi, sarı orta, kırmızı kötü bölgedir. Turkuaz gölge fanın otomatik çalıştığı zamandır.</div></div>
+</section>
+
+<section class="page" id="p-odalar">
+<div class="card"><h2>🏫 Oda seçimi ve yönetimi</h2><p class="hint">Seçtiğin odanın analizi tüm sayfalarda görünür. Yeni oda eklediğinde cihazı o odaya götürüp <code>oda ODA_ADI</code> yazarsın, ölçümler o odaya yazılır.</p>
+<div class="rooms" id="chips"></div>
+<div class="form" id="form"><input id="fn" placeholder="Oda adı (örn. A-101)"><select id="ft"></select><button class="btn p" id="fe">Ekle</button><span class="hint" style="margin:0;flex-basis:100%">Ekledikten sonra cihazı o odaya götür, Serial Monitor'a <code>oda ODA_ADI</code> yaz.</span></div></div>
+<div class="card"><h2>🏆 Oda karşılaştırması</h2><p class="hint">Hangi odanın havası daha sık bozuluyor? A en iyi, D en kötü (orta veya kötü geçirilen süreye göre).</p><div id="bars"></div></div>
+</section>
+
+<section class="page" id="p-oneri">
+<div class="card"><h2>💡 Öneriler ve görevler</h2><p class="hint">Seçili odanın verisinden ve mekan türünden otomatik üretilir. Öncelik sırasıyla listelenir.</p><div id="rec"></div></div>
+</section>
+
+<section class="page" id="p-analiz">
+<div class="g g6" id="kpi"></div>
+<div class="card"><h2>🗓️ Hangi gün, hangi saat?</h2><p class="hint">Her satır bir gün, her sütun günün bir saatidir. Yeşil iyi, sarı orta, kırmızı kötü. Gri kutu ölçüm yok demektir.</p><div class="heat" id="heat"></div><div id="hsz"></div></div>
+<div class="card"><h2>🧾 Ölçüm kayıtları</h2><p class="hint" id="kb"></p><div class="sc"><table><thead><tr><th>Zaman</th><th>°C</th><th>Nem %</th><th>MQ ham</th><th>İndeks</th><th>15 dk tahmin</th><th>Fan</th><th>Durum</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</section>
+
+<section class="page" id="p-rapor">
+<div class="card"><h2>📄 Otomatik rapor</h2><p class="hint">Seçili odanın verilerinden yazılır. Kopyalayıp raporuna yapıştırabilirsin.</p><div class="rep" id="rep"></div><p style="margin:12px 0 0"><button class="btn p" id="kop">Raporu kopyala</button> <a class="btn" id="csv" href="#">CSV indir (ham veri)</a></p></div>
+</section>
+
+<section class="page" id="p-sozluk">
+<div class="card"><h2>❓ Sözlük</h2><dl class="gls">
+<dt>Hava indeksi (oran)</dt><dd>Sensörün anlık değerinin, temiz hava taban değerine bölünmesidir. 1.0 temiz havadır, büyüdükçe hava kötüleşir. Gerçek CO2 değeri değildir.</dd>
+<dt>Taban değer ve kalibrasyon</dt><dd>Temiz havada ölçülen referans değerdir. Serial Monitor'da kalibre yazınca cihaz 60 saniye ölçüp kaydeder.</dd>
+<dt>Orta ve kötü eşik</dt><dd>İndeksin hangi değerden sonra orta ve kötü sayılacağını belirler. Verilerinden ayarlanır.</dd>
+<dt>Tahmin (15 dk)</dt><dd>Son 5 dakikadaki değişim hızından 15 dakika sonraki indeksin hesaplanmasıdır.</dd>
+<dt>Tahmin hatası (MAE)</dt><dd>Tahminin gerçek değerden ortalama sapmasıdır. Küçük olması iyidir.</dd>
+<dt>Basit (naif) yöntem</dt><dd>Şimdiki değerin 15 dakika sonra da aynı kalacağını varsayan karşılaştırma yöntemidir. Tahminin onu geçmesi beklenir.</dd>
+<dt>Önceden uyarı ve yanlış alarm</dt><dd>Hava kötüleşmeden önce tahminin uyarması önceden uyarıdır. Uyarı verip havanın kötüleşmemesi yanlış alarmdır.</dd>
+<dt>Fan etkisi ve enerji tasarrufu</dt><dd>Fan sadece gerektiğinde çalışır. Sürekli çalışsaydı harcanacak enerjiye göre ne kadar az çalıştığı tasarruftur.</dd>
+<dt>Isınma</dt><dd>Cihaz açıldıktan sonraki ilk 2 dakikadır. Bu verilere güvenilmez, varsayılan olarak gösterilmez.</dd>
+<dt>Oda notu (A-D)</dt><dd>Odanın orta veya kötü geçirdiği süre yüzdesine göre verilir: A en iyi, D en kötü.</dd>
+<dt>Sensör sınırı</dt><dd>MQ-135 CO2'ye özgü değildir, genel hava kalitesine tepki verir. Sonuçlar göreli bir indekstir.</dd></dl></div>
+<div class="card"><h2>🧭 Rehber: yeni oda nasıl ölçülür?</h2><ol><li>Sol üstteki Yeni Oda Ekle düğmesiyle odayı ve türünü ekle.</li><li>Cihazı o odaya götür ve Serial Monitor'ı aç.</li><li><code>oda ODA_ADI</code> yaz ve Enter'a bas (Newline seçili olsun).</li><li>Temiz havada bir kez <code>kalibre</code> yaz.</li><li>Birkaç dakika sonra ölçümler o odanın altında görünür.</li></ol>
+<p class="hint">Diğer komutlar: <code>taban</code> (kayıtlı taban değeri göster), <code>fan kapali</code> ve <code>fan oto</code> (fan deneyi için).</p></div>
+</section>
+</main></div></div>
+<script>
+var TUR = {
+  sinif: {ad: 'Sınıf', ic: '🎓', ip: 'Ders başında ve ders aralarında pencereyi açmak indeksi hızla düşürür. Dolu derslerde ara havalandırma planla.'},
+  kutuphane: {ad: 'Kütüphane', ic: '📚', ip: 'Sessiz ortamda fan sesi rahatsız eder: havalandırmayı yoğun saatlerden önce başlat, fanı düşük hızda çalıştır.'},
+  tuvalet: {ad: 'Tuvalet', ic: '🚻', ip: 'Koku ve nem birikir: egzoz fanını tepe saatlerinde otomatik çalıştır, temizlik sonrası nemi takip et.'},
+  ofis: {ad: 'Ofis', ic: '🏢', ip: 'Öğleden sonra indeks yükselir: toplantılardan önce odayı havalandır, çalışma saatlerinde fan sürekli beklemede olsun.'},
+  toplanti: {ad: 'Toplantı odası', ic: '🗣️', ip: 'Kısa sürede çok kişi toplanır: toplantıdan önce havalandır, uzun toplantılarda ara ver.'}
+};
+var C = {orta: 1.2, kotu: 1.5, ar: 10}, S = {akt: null, saat: 24}, D = null, demo = false, DEMO = null, TY = {}, EX = [];
+try { var KK = JSON.parse(localStorage.getItem('hk') || '{}'); TY = KK.ty || {}; EX = KK.ex || []; } catch (e) {}
+function kaydet() { try { localStorage.setItem('hk', JSON.stringify({ty: TY, ex: EX})); } catch (e) {} }
+function $(s) { return document.querySelector(s); }
+function f(n, d) { return (n === null || n === undefined || isNaN(n)) ? '-' : Number(n).toFixed(d); }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function sev(r) { return r >= C.kotu ? 2 : (r >= C.orta ? 1 : 0); }
+function sc(v) { return v >= C.kotu ? '#ef4444' : v >= C.orta ? '#f59e0b' : '#22c55e'; }
+function hc(h) { return h === 'A' ? '#22c55e' : h === 'B' ? '#84cc16' : h === 'C' ? '#f59e0b' : '#ef4444'; }
+function harf(y) { return y < 5 ? 'A' : y < 15 ? 'B' : y < 30 ? 'C' : 'D'; }
+function tur(o) { return TUR[TY[o] || 'sinif']; }
+var ET = ['İYİ', 'ORTA', 'KÖTÜ'];
+function aralik() { return S.saat ? {since: Math.floor(Date.now() / 1000) - S.saat * 3600} : {since: 0}; }
+function bucket() { var span = S.saat ? S.saat * 3600 : 7 * 86400, h = span / 1500, s = [60, 300, 900, 1800, 3600]; for (var i = 0; i < s.length; i++) if (s[i] >= h) return s[i]; return 3600; }
+async function api(p) { var r = await fetch(p); if (!r.ok) throw 0; return r.json(); }
+
+function ornek() {
+  var sd = 11; function rn() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
+  var now = Math.floor(Date.now() / 1000), P = [];
+  ['A-101', 'Kütüphane-1', 'WC-Zemin'].forEach(function (o, i) {
+    for (var t = now - 72 * 3600; t <= now; t += 600) {
+      var d = new Date(t * 1000), h = d.getHours() + d.getMinutes() / 60, g = d.getDay(), yog = g > 0 && g < 6 && h >= 9 && h <= 16.5;
+      var r = 1 + (yog ? (0.22 + 0.5 * Math.sin((h - 9) / 7.5 * Math.PI)) * (0.7 + i * 0.35) : 0.02) + rn() * 0.05;
+      P.push({room: o, ts: t, ratio: r, temp: 21 + i + (yog ? 2 : 0) + rn(), hum: (i === 2 ? 62 : 42) + rn() * 8 + (yog ? 6 : 0), mq_raw: Math.round(r * 1400), pred: r + (rn() - 0.35) * 0.08, fan: r > 1.4 ? 1 : 0, warm: 1});
+    }
+  });
+  return P;
+}
+function demoKur() {
+  if (!DEMO) { DEMO = ornek(); ['A-101', 'Kütüphane-1', 'WC-Zemin'].forEach(function (o, i) { if (!TY[o]) TY[o] = ['sinif', 'kutuphane', 'tuvalet'][i]; }); }
+  var a = aralik(), P = DEMO.filter(function (p) { return !a.since || p.ts >= a.since; }), g = {}, od = [];
+  P.forEach(function (p) { if (!g[p.room]) { g[p.room] = []; od.push(p.room); } g[p.room].push(p); });
+  var X = {b: 600, bilgi: [], ozet: [], seri: [], isi: [], kayit: [], toplam: 0};
+  od.forEach(function (o) {
+    var A = g[o], n = A.length, k1 = 0, k2 = 0, fn = 0, sr = 0, mx = 0, ts = 0, hs = 0;
+    A.forEach(function (p) { var s = sev(p.ratio); if (s) k1++; if (s === 2) k2++; fn += p.fan; sr += p.ratio; mx = Math.max(mx, p.ratio); ts += p.temp; hs += p.hum; });
+    X.bilgi.push({room: o, ilk: A[0].ts, son_ts: A[n - 1].ts, son: A[n - 1], n: n});
+    X.ozet.push({room: o, n: n, ort: sr / n, maks: mx, kotu_yuzde: k1 / n * 100, cok_kotu_yuzde: k2 / n * 100, fan_dk: fn * 10, olcum_dk: n * 10, temp: ts / n, hum: hs / n, not: harf(k1 / n * 100)});
+  });
+  if (!S.akt || (od.indexOf(S.akt) < 0 && EX.indexOf(S.akt) < 0)) S.akt = od[0];
+  var AK = g[S.akt] || [], hm = {};
+  AK.forEach(function (p) {
+    X.seri.push({t: p.ts, ratio: p.ratio, pred: p.pred, temp: p.temp, hum: p.hum, fan: p.fan});
+    var d = new Date(p.ts * 1000), k = d.toLocaleDateString('sv-SE') + '|' + d.getHours(); (hm[k] = hm[k] || []).push(p.ratio);
+  });
+  Object.keys(hm).sort().forEach(function (k) { var z = k.split('|'), v = hm[k]; X.isi.push({gun: z[0], saat: +z[1], ratio: v.reduce(function (x, y) { return x + y; }, 0) / v.length}); });
+  X.kayit = AK.slice().reverse().slice(0, 100); X.toplam = AK.length; D = X;
+}
+async function yukle() {
+  var sn = aralik().since ? '&since=' + aralik().since : '';
+  try {
+    var cfg = await api('/api/config'); C.orta = cfg.orta; C.kotu = cfg.kotu; C.ar = cfg.aralik_sn;
+    var bi = await api('/api/rooms'), oz = await api('/api/summary?room=all' + sn), ad = bi.map(function (o) { return o.room; });
+    if (!S.akt || (ad.indexOf(S.akt) < 0 && EX.indexOf(S.akt) < 0)) S.akt = ad.length ? bi.slice().sort(function (x, y) { return y.son_ts - x.son_ts; })[0].room : (EX[0] || null);
+    var se = [], is = [], re = {toplam: 0, satirlar: []}, b = bucket();
+    if (ad.indexOf(S.akt) >= 0) { var rq = 'room=' + encodeURIComponent(S.akt) + sn; var r = await Promise.all([api('/api/series?' + rq + '&bucket=' + b), api('/api/heatmap?' + rq), api('/api/records?' + rq + '&limit=100')]); se = r[0]; is = r[1]; re = r[2]; }
+    D = {b: b, bilgi: bi, ozet: oz, seri: se, isi: is, kayit: re.satirlar, toplam: re.toplam}; demo = false;
+  } catch (e) { demo = true; demoKur(); }
+  ciz();
+}
+
+function analiz() {
+  var s = D.seri, A = {n: s.length}, tol = Math.max(60, D.b * 1.5), e1 = 0, e2 = 0, m = 0, j = 0, i, k;
+  for (i = 0; i < s.length; i++) { var tt = s[i].t + 900; while (j < s.length - 1 && s[j].t < tt - tol) j++; if (Math.abs(s[j].t - tt) <= tol) { e1 += Math.abs(s[i].pred - s[j].ratio); e2 += Math.abs(s[i].ratio - s[j].ratio); m++; } }
+  A.m = m; A.mae = m ? e1 / m : null; A.naif = m ? e2 / m : null;
+  var ev = 0, tes = 0, ld = [], al = 0, ya = 0;
+  for (i = 1; i < s.length; i++) {
+    if (s[i].ratio >= C.kotu && s[i - 1].ratio < C.kotu) { ev++; var ilk = -1; for (k = i - 1; k >= 0 && s[i].t - s[k].t <= 1800; k--) if (s[k].pred >= C.kotu && s[k].ratio < C.kotu) ilk = k; if (ilk >= 0) { tes++; ld.push((s[i].t - s[ilk].t) / 60); } }
+    if (s[i].pred >= C.kotu && s[i - 1].pred < C.kotu && s[i].ratio < C.kotu) { al++; var var_ = false; for (k = i + 1; k < s.length && s[k].t - s[i].t <= 1200; k++) if (s[k].ratio >= C.kotu) var_ = true; if (!var_) ya++; }
+  }
+  A.ev = ev; A.tes = tes; A.ld = ld.length ? ld.reduce(function (x, y) { return x + y; }, 0) / ld.length : null; A.al = al; A.ya = ya;
+  var ep = [], b = null;
+  s.forEach(function (p, ix) { if (p.fan > 0 && !b) b = {t0: p.t, mx: p.ratio}; if (b) { b.mx = Math.max(b.mx, p.ratio); if (p.fan <= 0 || ix === s.length - 1) { b.t1 = p.t; b.r1 = p.ratio; ep.push(b); b = null; } } });
+  A.ep = ep.length; A.epSure = ep.length ? ep.reduce(function (x, y) { return x + (y.t1 - y.t0) / 60; }, 0) / ep.length : null; A.epDus = ep.length ? ep.reduce(function (x, y) { return x + (y.mx - y.r1); }, 0) / ep.length : null;
+  var sa = {}, gn = {}; D.isi.forEach(function (r) { (sa[r.saat] = sa[r.saat] || []).push(r.ratio); (gn[r.gun] = gn[r.gun] || []).push(r.ratio); });
+  function ort(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
+  A.sa = Object.keys(sa).map(function (h) { return [+h, ort(sa[h])]; }).sort(function (x, y) { return y[1] - x[1]; });
+  A.gn = Object.keys(gn).map(function (h) { return [h, ort(gn[h])]; }).sort(function (x, y) { return y[1] - x[1]; });
+  return A;
+}
+function ozetAkt() { var r = null; D.ozet.forEach(function (o) { if (o.room === S.akt) r = o; }); return r; }
+function oner(A, oz, T) {
+  var L = [], ek = function (p, ic, b, m) { L.push({p: p, ic: ic, b: b, m: m}); };
+  if (!oz || A.n < 5) { ek(2, '⏳', 'Daha fazla veri gerekli', 'Güvenilir öneri için en az birkaç saatlik ölçüm topla.'); return L; }
+  if (oz.kotu_yuzde > 15) ek(0, '🚨', 'Bu oda sık sık kötü hava yaşıyor', 'Süresinin %' + f(oz.kotu_yuzde, 0) + ' kadarı orta veya kötü. Havalandırma sıklığını artır.');
+  else if (oz.kotu_yuzde > 5) ek(1, '⚠️', 'Hava zaman zaman bozuluyor', 'Süresinin %' + f(oz.kotu_yuzde, 0) + ' kadarı orta veya kötü. Yoğun saatlerde önlem al.');
+  else ek(2, '✅', 'Hava genel olarak iyi', 'Orta veya kötü geçirilen süre %' + f(oz.kotu_yuzde, 0) + ' ile düşük.');
+  if (A.sa.length && A.sa[0][1] >= C.orta) ek(0, '🕒', 'En sorunlu saat: ' + A.sa[0][0] + ':00', 'Bu saatte ortalama indeks ' + f(A.sa[0][1], 2) + 'x. Bu saatten 10-15 dakika önce havalandır veya fanı önceden çalıştır.');
+  if (A.gn.length > 1 && A.gn[0][1] >= C.orta) ek(1, '📅', 'En sorunlu gün: ' + A.gn[0][0], 'Ortalama indeks ' + f(A.gn[0][1], 2) + 'x. O günün yoğunluğunu ve havalandırma planını gözden geçir.');
+  if (A.mae !== null) { if (A.mae < A.naif) ek(2, '🎯', 'Tahmin işe yarıyor', 'Tahmin hatası (' + f(A.mae, 3) + '), basit yöntemden (' + f(A.naif, 3) + ') daha küçük. Önceden uyarı güvenilir.'); else ek(1, '🧪', 'Tahmin henüz basit yöntemi geçmiyor', 'Hata ' + f(A.mae, 3) + ', basit yöntem ' + f(A.naif, 3) + '. Daha fazla veri topla veya pencereyi uzat.'); }
+  if (A.ev > 0 && A.tes < A.ev) ek(1, '🔔', 'Bazı kötüleşmeler önceden yakalanmadı', A.ev + ' olaydan ' + (A.ev - A.tes) + ' tanesi tahminle önceden bildirilmedi. Tahmin eşiğini biraz düşür.');
+  if (A.ya > 0) ek(1, '🤥', 'Yanlış alarm var', A.al + ' tahmin alarmının ' + A.ya + ' tanesi gerçekleşmedi. Tahmin eşiğini biraz yükselt.');
+  if (A.ep > 0 && A.epDus !== null) ek(2, '🌀', 'Fan ' + A.ep + ' kez devreye girdi', 'Ortalama ' + f(A.epSure, 0) + ' dakika çalıştı. Tepeden bitişe ortalama ' + f(A.epDus, 2) + ' puan düşüş görüldü.');
+  if (oz.hum > 65) ek(1, '💧', 'Nem yüksek (%' + f(oz.hum, 0) + ')', 'Nem 65% üstünde. Özellikle tuvalet ve kapalı odalarda nem alma ve havalandırma planla.');
+  if (oz.temp > 26) ek(1, '🌡️', 'Sıcaklık yüksek (' + f(oz.temp, 1) + ' °C)', 'Konfor için havalandırma veya soğutmayı artır.');
+  ek(2, T.ic, T.ad + ' için ipucu', T.ip);
+  L.sort(function (x, y) { return x.p - y.p; });
+  return L;
+}
+function rapor(A, oz, T) {
+  if (!oz) return 'Bu oda için henüz ölçüm yok.';
+  var r = ['Mekan: ' + S.akt + ' (' + T.ad + ')', 'Kapsam: ' + oz.n + ' ölçüm, yaklaşık ' + f(oz.olcum_dk / 60, 1) + ' saat.',
+    'Hava indeksi ortalama ' + f(oz.ort, 2) + 'x, en yüksek ' + f(oz.maks, 2) + 'x. Süresinin %' + f(oz.kotu_yuzde, 1) + ' kadarı orta veya kötü, %' + f(oz.cok_kotu_yuzde, 1) + ' kadarı kötü. Oda notu: ' + oz.not + '.'];
+  if (A.sa.length) r.push('En sorunlu saat ' + A.sa[0][0] + ':00 (ortalama ' + f(A.sa[0][1], 2) + 'x).' + (A.gn.length ? ' En sorunlu gün ' + A.gn[0][0] + '.' : ''));
+  if (A.mae !== null) r.push('Tahmin (15 dk): ortalama mutlak hata ' + f(A.mae, 3) + ', basit yöntemin hatası ' + f(A.naif, 3) + ' (' + A.m + ' karşılaştırma). Kötü seviyeye çıkan ' + A.ev + ' olaydan ' + A.tes + ' tanesi önceden uyarıldı' + (A.ld !== null ? ' (ortalama ' + f(A.ld, 1) + ' dk önce)' : '') + '; ' + A.ya + ' yanlış alarm.');
+  r.push('Fan ' + f(oz.fan_dk, 0) + ' dakika çalıştı; sürekli çalışsaydı gerekecek süreye göre %' + f(oz.olcum_dk ? 100 - oz.fan_dk / oz.olcum_dk * 100 : 0, 1) + ' tasarruf.');
+  r.push('Not: Sensör MQ-135 olduğundan değerler gerçek CO2 değil, temiz hava tabanına göre göreli bir indekstir.');
+  return r.join(String.fromCharCode(10));
+}
+function fanSebebi(s) {
+  if (!s.fan) {
+    return 'Hava iyi (' + f(s.ratio, 2) + 'x) ve 15 dk tahmini (' + f(s.pred, 2) + 'x) normal aralıkta.';
+  }
+  var anlikKotu = s.ratio >= C.kotu;
+  var tahminKotu = s.pred >= C.kotu;
+  if (anlikKotu && tahminKotu) {
+    return 'Hem anlık hava (' + f(s.ratio, 2) + 'x) hem 15 dk tahmini (' + f(s.pred, 2) + 'x) kötü eşiği aştı.';
+  }
+  if (anlikKotu) {
+    return 'Anlık indeks (' + f(s.ratio, 2) + 'x) kötü eşiği (' + C.kotu + 'x) aştığı için açıldı.';
+  }
+  if (tahminKotu) {
+    return 'Önleyici: Şu an hava iyi (' + f(s.ratio, 2) + 'x) ama 15 dk tahmini (' + f(s.pred, 2) + 'x) eşiği aştığı için önceden açıldı.';
+  }
+  return 'Otomatik havalandırma / dengeleme devam ediyor.';
+}
+function ciz0() {
+  $('#banner').style.display = demo ? 'block' : 'none';
+  var tum = D.bilgi.map(function (o) { return o.room; }); EX.forEach(function (e) { if (tum.indexOf(e) < 0) tum.push(e); });
+  $('#chips').innerHTML = tum.map(function (o) { return '<button class="btn' + (o === S.akt ? ' on' : '') + '" data-o="' + esc(o) + '">' + tur(o).ic + ' ' + esc(o) + '</button>'; }).join('');
+  $('#zaman').innerHTML = [[1, '1 sa'], [6, '6 sa'], [24, '24 sa'], [72, '3 gün'], [0, 'Tümü']].map(function (z) { return '<button class="btn' + (S.saat === z[0] ? ' on' : '') + '" data-s="' + z[0] + '">' + z[1] + '</button>'; }).join(' ');
+  var oz = ozetAkt(), T = tur(S.akt), bi = null; D.bilgi.forEach(function (o) { if (o.room === S.akt) bi = o; });
+  $('#csv').href = '/api/export.csv?room=' + encodeURIComponent(S.akt || '');
+  if (!bi || !oz) {
+    $('#hero').innerHTML = '<div class="hrow"><div><h1>' + T.ic + ' ' + esc(S.akt || 'Oda yok') + '</h1><p>Bu oda için henüz ölçüm yok. Cihazı bu odaya götür, Serial Monitor\'a <b>oda ' + esc(S.akt || 'ODA_ADI') + '</b> yaz. Ölçümler birkaç saniye içinde burada görünür.</p></div></div>';
+    ['#kpi', '#akilli', '#heat', '#gSeri', '#rec', '#tb', '#hsz'].forEach(function (x) { $(x).innerHTML = ''; }); $('#rep').textContent = 'Bu oda için henüz ölçüm yok.'; $('#kb').textContent = ''; cizBars(); return;
+  }
+  var s = bi.son, d = s.warm ? sev(s.ratio) : -1, pr = s.pred, ok = pr > s.ratio + 0.03 ? '↗ yükseliyor' : pr < s.ratio - 0.03 ? '↘ düşüyor' : '→ sabit';
+  var dk = Math.round((Date.now() / 1000 - bi.son_ts) / 60), msg = d < 0 ? 'Cihaz ısınıyor' : ['Hava iyi', 'Hava orta, dikkat', 'Hava kötü, havalandır'][d];
+  $('#hero').innerHTML = '<div class="hrow"><div class="gr" style="color:' + (oz ? hc(oz.not) : '#64748b') + '">' + (oz ? oz.not : '-') + '</div><div style="flex:1;min-width:260px"><span class="pill pw">' + T.ic + ' ' + T.ad + ' · ' + esc(S.akt) + '</span><h1>' + msg + '</h1><p>HavaKarnesi ' + T.ad.toLowerCase() + ' havasını ölçer, 15 dakika sonrasını tahmin eder, gerekirse fanı otomatik açar ve yönetime not verir. ' + (dk < 1 ? 'Son ölçüm canlı.' : 'Son ölçüm ' + dk + ' dk önce.') + '</p></div></div>' +
+    '<div class="pipe"><div class="step"><b>1 · ÖLÇ</b><span>' + f(s.ratio, 2) + 'x</span><em>' + (s.temp > -100 ? f(s.temp, 1) + ' °C · %' + f(s.hum, 0) + ' nem' : 'sıcaklık yok') + '</em></div>' +
+    '<div class="step"><b>2 · TAHMİN ET (15 dk)</b><span>' + f(pr, 2) + 'x</span><em>' + ok + '</em></div>' +
+    '<div class="step"><b>3 · MÜDAHALE ET</b><span>Fan ' + (s.fan ? 'AÇIK' : 'kapalı') + '</span><em>LED ' + (d < 0 ? 'mavi' : ['yeşil', 'sarı', 'kırmızı'][d]) + ' · ' + fanSebebi(s) + '</em></div>' +
+    '<div class="step"><b>4 · RAPORLA</b><span>Not ' + (oz ? oz.not : '-') + '</span><em>' + (oz ? '%' + f(oz.kotu_yuzde, 0) + ' orta/kötü süre' : '') + '</em></div></div>';
+  var A = analiz();
+  $('#kpi').innerHTML = [[D.toplam ? oz.n.toLocaleString('tr-TR') : '-', 'ölçüm'], [f(oz.olcum_dk / 60, 1) + ' sa', 'ölçüm süresi'], [f(oz.ort, 2) + 'x', 'ortalama indeks'], ['%' + f(oz.kotu_yuzde, 1), 'orta veya kötü süre'], [f(oz.temp, 1) + ' °C', 'ortalama sıcaklık'], ['%' + f(oz.hum, 0), 'ortalama nem']].map(function (k) { return '<div class="card k"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>'; }).join('');
+  cizSeri(); cizAkilli(A, oz); cizIsi(A); cizBars();
+  var R = oner(A, oz, T); $('#rec').innerHTML = R.map(function (x) { return '<div class="rec"><i>' + x.ic + '</i><div><b>' + x.b + ' <span class="pill p' + (x.p === 0 ? 2 : x.p === 1 ? 1 : 0) + '">' + ['Öncelik: yüksek', 'Öncelik: orta', 'Bilgi'][x.p] + '</span></b><span>' + x.m + '</span></div></div>'; }).join('');
+  $('#rep').textContent = rapor(A, oz, T);
+  $('#kb').textContent = 'Son ' + D.kayit.length + ' kayıt, toplam ' + D.toplam + '. Tamamı için CSV indir.';
+  $('#tb').innerHTML = D.kayit.map(function (r) { var dd = r.warm ? sev(r.ratio) : -1; return '<tr><td>' + new Date(r.ts * 1000).toLocaleString('tr-TR') + '</td><td>' + (r.temp > -100 ? f(r.temp, 1) : '-') + '</td><td>' + (r.hum > -100 ? f(r.hum, 0) : '-') + '</td><td>' + f(r.mq_raw, 0) + '</td><td>' + f(r.ratio, 2) + '</td><td>' + f(r.pred, 2) + '</td><td>' + (r.fan ? '<span title="' + esc(fanSebebi(r)) + '">AÇIK ℹ️</span>' : '-') + '</td><td><span class="pill ' + (dd < 0 ? 'pw' : 'p' + dd) + '">' + (dd < 0 ? 'ISINIYOR' : ET[dd]) + '</span></td></tr>'; }).join('');
+}
+function kartM(t, n, p, c) { return '<div class="m"><div class="t">' + t + '</div><div class="n" style="color:' + (c || 'var(--tx)') + '">' + n + '</div><p>' + p + '</p></div>'; }
+function cizAkilli(A, oz) {
+  var w = parseFloat(($('#w') || {}).value) || 0.75, fd = oz.fan_dk, td = oz.olcum_dk, tas = td ? 100 - fd / td * 100 : 0;
+  var iyi = A.mae !== null && A.mae < A.naif;
+  $('#akilli').innerHTML =
+    kartM('🎯 Tahmin doğruluğu', A.mae === null ? '-' : f(A.mae, 3), A.mae === null ? 'Karşılaştırma için yeterli veri yok.' : 'Ortalama hata (küçük iyi). Basit yöntemin hatası ' + f(A.naif, 3) + '. ' + (iyi ? 'Tahmin daha iyi.' : 'Tahmin henüz üstün değil.') + ' (' + A.m + ' karşılaştırma)', A.mae === null ? '' : (iyi ? 'var(--ok)' : 'var(--mid)')) +
+    kartM('🔔 Önceden uyarı', A.ev ? A.tes + ' / ' + A.ev : '0 / 0', A.ev ? 'Kötü seviyeye çıkan olayların kaçı tahminle önceden bildirildi. Ortalama ' + f(A.ld, 1) + ' dk önce. Yanlış alarm: ' + A.ya + '.' : 'Bu aralıkta kötü seviyeye çıkış olmadı. Yanlış alarm: ' + A.ya + '.') +
+    kartM('🌀 Fan etkisi', A.ep + ' kez', A.ep ? 'Fan ortalama ' + f(A.epSure, 0) + ' dk çalıştı. Tepe noktasından bitişe ortalama ' + f(A.epDus, 2) + ' puan düşüş. Küçük bir demo fanıdır, odayı gerçekten havalandırmaz.' : 'Bu aralıkta fan devreye girmedi.') +
+    kartM('⚡ Enerji tasarrufu', '%' + f(tas, 1), 'Fan sürekli çalışsaydı ' + f(w * td / 60, 2) + ' Wh, akıllı sistemde ' + f(w * fd / 60, 2) + ' Wh. Fan gücü (W): <input id="w" type="number" step="0.05" min="0" value="' + w + '" style="width:70px" onchange="ciz()">', 'var(--acc)');
+}
+function cizSeri() {
+  var s = D.seri; if (!s.length) { $('#gSeri').innerHTML = '<p class="hint">Bu aralıkta veri yok.</p>'; return; }
+  var W = 820, H = 270, L = 40, B = 22, t0 = s[0].t, t1 = s[s.length - 1].t, mn = 0.95, mx = C.kotu + 0.1;
+  s.forEach(function (p) { mx = Math.max(mx, p.ratio + 0.03); mn = Math.min(mn, p.ratio - 0.02); });
+  function X(t) { return L + (t - t0) / Math.max(t1 - t0, 1) * (W - L - 8); } function Y(v) { return H - B - (v - mn) / (mx - mn) * (H - B - 8); }
+  function R(a, b, c) { return '<rect x="' + L + '" y="' + Y(b) + '" width="' + (W - L - 8) + '" height="' + Math.max(0, Y(a) - Y(b)) + '" fill="' + c + '" opacity=".12"/>'; }
+  var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%">' + R(mn, C.orta, '#22c55e') + R(C.orta, C.kotu, '#f59e0b') + R(C.kotu, mx, '#ef4444');
+  o += '<text x="' + (L + 4) + '" y="' + (Y(C.orta) - 4) + '">orta eşik ' + C.orta + '</text><text x="' + (L + 4) + '" y="' + (Y(C.kotu) - 4) + '">kötü eşik ' + C.kotu + '</text>';
+  var bs = null; s.forEach(function (p, i) { var ac = p.fan > 0; if (ac && bs === null) bs = p.t; if (bs !== null && (!ac || i === s.length - 1)) { o += '<rect x="' + X(bs) + '" y="8" width="' + Math.max(2, X(p.t) - X(bs)) + '" height="' + (H - B - 8) + '" fill="#2dd4bf" opacity=".22"/>'; bs = null; } });
+  function pl(key, st, extra) { return '<polyline fill="none" stroke="' + st + '" ' + extra + ' points="' + s.map(function (p) { return X(p.t).toFixed(1) + ',' + Y(Math.min(mx, Math.max(mn, p[key]))).toFixed(1); }).join(' ') + '"/>'; }
+  o += pl('pred', 'var(--mut)', 'stroke-dasharray="4 3" stroke-width="1.5"') + pl('ratio', 'var(--acc2)', 'stroke-width="2.4"');
+  for (var j = 0; j <= 4; j++) { var tt = t0 + (t1 - t0) * j / 4; o += '<text x="' + (X(tt) - 18) + '" y="' + (H - 5) + '">' + new Date(tt * 1000).toLocaleString('tr-TR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) + '</text>'; }
+  $('#gSeri').innerHTML = o + '</svg>';
+}
+function cizIsi(A) {
+  var rows = [], ix = {}, z = [];
+  D.isi.forEach(function (r) { var e = r.gun.slice(8, 10) + '.' + r.gun.slice(5, 7); if (ix[e] === undefined) { ix[e] = rows.length; rows.push(e); z.push(new Array(24).fill(null)); } z[ix[e]][r.saat] = r.ratio; });
+  var h = $('#heat'); h.style.gridTemplateColumns = 'auto repeat(24,1fr)'; var o = '<div></div>'; for (var k = 0; k < 24; k++) o += '<div style="text-align:center">' + k + '</div>';
+  rows.forEach(function (e, i) { o += '<div class="l">' + e + '</div>'; z[i].forEach(function (v) { o += v === null ? '<div class="c" style="background:var(--line)"></div>' : '<div class="c" title="' + f(v, 2) + 'x" style="background:hsl(' + (140 - 140 * Math.max(0, Math.min(1, (v - 1) / (C.kotu + 0.1 - 1)))) + ',70%,50%)"></div>'; }); });
+  h.innerHTML = o;
+  $('#hsz').innerHTML = A.sa.length ? '<div class="info">🔎 <b>En sorunlu saatler:</b> ' + A.sa.slice(0, 3).map(function (x) { return x[0] + ':00 (' + f(x[1], 2) + 'x)'; }).join(', ') + '. <b>En rahat saatler:</b> ' + A.sa.slice(-2).map(function (x) { return x[0] + ':00 (' + f(x[1], 2) + 'x)'; }).join(', ') + '. Havalandırmayı sorunlu saatlerden önce planla.</div>' : '';
+}
+function cizBars() {
+  $('#bars').innerHTML = D.ozet.map(function (o) { return '<div class="bar"><span>' + tur(o.room).ic + ' ' + esc(o.room) + '</span><div class="t"><i style="width:' + Math.min(100, o.kotu_yuzde) + '%;background:' + hc(o.not) + '"></i></div><b>Not ' + o.not + ' · %' + f(o.kotu_yuzde, 0) + '</b></div>'; }).join('') || '<p class="hint">Veri yok.</p>';
+}
+document.addEventListener('click', function (e) {
+  var o = e.target.closest('[data-o]'), s = e.target.closest('[data-s]');
+  if (o) { S.akt = o.getAttribute('data-o'); yukle(); } if (s) { S.saat = +s.getAttribute('data-s'); yukle(); }
+});
+$('#ft').innerHTML = Object.keys(TUR).map(function (k) { return '<option value="' + k + '">' + TUR[k].ic + ' ' + TUR[k].ad + '</option>'; }).join('');
+$('#yeni').onclick = gotoForm;
+$('#fe').onclick = function () { var n = $('#fn').value.trim(); if (!n) return; TY[n] = $('#ft').value; if (EX.indexOf(n) < 0) EX.push(n); kaydet(); S.akt = n; $('#fn').value = ''; $('#form').style.display = 'none'; yukle(); };
+$('#kop').onclick = function () { var t = $('#rep').textContent, b = $('#kop'); try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Kopyalandı ✓'; }); } catch (e) { b.textContent = 'Metni elle seç ve kopyala'; } };
+$('#tema').onclick = function () { var r = document.documentElement, k = r.getAttribute('data-theme') === 'dark' || (!r.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches); r.setAttribute('data-theme', k ? 'light' : 'dark'); };
+var PG = {genel: ['Genel Bakış', 'XIAO ESP32 · MQ-135 · 5V Fan · Anlık izleme, öneriler ve raporlama'], odalar: ['Odalar & Ölçüm', 'Oda seç, yeni oda ekle, odaları karşılaştır'], oneri: ['Öneriler & Görevler', 'Seçili odanın verisinden otomatik üretilen öneriler'], analiz: ['Analiz & Tablolar', 'Göstergeler, ısı haritası ve tüm ölçüm kayıtları'], rapor: ['Rapor Merkezi', 'Otomatik rapor, kopyalama, CSV ve yazdırma'], sozluk: ['Sözlük & Rehber', 'Terimlerin anlamı ve kullanım rehberi']};
+function git(p) {
+  document.querySelectorAll('.page').forEach(function (x) { x.classList.toggle('on', x.id === 'p-' + p); });
+  document.querySelectorAll('.side [data-p]').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-p') === p); });
+  $('#ptitle').textContent = PG[p][0]; $('#psub').textContent = PG[p][1]; window.scrollTo(0, 0);
+}
+function gotoForm() { git('odalar'); $('#form').style.display = 'flex'; $('#fn').focus(); }
+function ciz() { ciz0(); ek(); }
+function ek() {
+  var tum = D.bilgi.map(function (o) { return o.room; }); EX.forEach(function (e) { if (tum.indexOf(e) < 0) tum.push(e); });
+  $('#sel').innerHTML = tum.map(function (o) { return '<option value="' + esc(o) + '"' + (o === S.akt ? ' selected' : '') + '>' + esc(o) + (o === S.akt ? ' (Aktif)' : '') + '</option>'; }).join('');
+  $('#odaSay').textContent = tum.length;
+  $('#mode').textContent = demo ? '● Örnek veri modu (sunucu yok)' : '● Canlı sunucu bağlı';
+  var bi = null, oz = ozetAkt(), map = {}; D.bilgi.forEach(function (o) { if (o.room === S.akt) bi = o; }); D.ozet.forEach(function (o) { map[o.room] = o; });
+  $('#aktbox').innerHTML = '<small>AKTİF ÖLÇÜM ODASI</small><b>' + esc(S.akt || '-') + '</b><span class="mut2">' + (bi ? Math.max(0, Math.round((Date.now() / 1000 - bi.son_ts) / 60)) + ' dk önce ölçüm' : 'Henüz ölçüm yok') + '</span>';
+  $('#odalar').innerHTML = tum.map(function (o) {
+    var z = map[o], T = tur(o);
+    return '<div class="rc' + (o === S.akt ? ' on' : '') + '" data-o="' + esc(o) + '"><div class="rh"><b>' + esc(o) + '</b><span class="gl" style="color:' + (z ? hc(z.not) : 'var(--mut)') + '">' + (z ? z.not : '–') + '</span></div><small>' + T.ic + ' ' + T.ad + '</small><div class="tags">' + (z ? '<span class="pill p0">GERÇEK VERİ</span>' : '<span class="pill pw">YENİ ODA</span>') + (o === S.akt ? '<span class="pill p0">AKTİF</span>' : '') + '</div><div class="rm"><span>' + (z ? 'Oran: ' + f(z.ort, 2) : 'Henüz veri yok') + '</span><span>' + (z ? z.n : 0) + ' kayıt</span></div><div class="pb"><i style="width:' + (z ? Math.min(100, z.kotu_yuzde) : 0) + '%"></i></div></div>';
+  }).join('') + '<div class="rc add" id="addc">＋<b>Yeni Oda Ekle</b><small>Tek cihazla sırayla ölç</small></div>';
+  $('#addc').onclick = gotoForm;
+  if (!bi || !oz) { $('#simdi').innerHTML = '<div class="sico">✓</div><div><small>ŞİMDİ NE YAPMALI? — ' + esc(S.akt || '') + '</small><b>Sensörü bu odaya taşıyıp Serial Monitor\'a <code>oda ' + esc(S.akt || 'ODA_ADI') + '</code> yaz.</b></div>'; return; }
+  var R = oner(analiz(), oz, tur(S.akt)), x = R[0], s = bi.son, d = s.warm ? sev(s.ratio) : -1;
+  $('#simdi').innerHTML = '<div class="sico">' + x.ic + '</div><div style="flex:1;min-width:240px"><small>ŞİMDİ NE YAPMALI? — ' + esc(S.akt).toUpperCase() + ' <span class="pill ' + (d < 0 ? 'pw' : 'p' + d) + '">' + (d < 0 ? 'ISINIYOR' : ET[d]) + '</span> <span class="pill pw">Fan ' + (s.fan ? 'Açık' : 'Kapalı') + '</span></small><b>' + x.b + '</b><span class="mut2">' + x.m + '</span></div><div><button class="btn" data-p="oneri">Tüm öneriler</button></div>';
+}
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) git(b.getAttribute('data-p')); });
+$('#sel').onchange = function () { S.akt = $('#sel').value; yukle(); };
+$('#yaz').onclick = function () { window.print(); };
+yukle(); setInterval(function () { if (!demo) yukle(); }, 10000);
+</script>
+</body>
+</html>
