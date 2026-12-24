@@ -206,7 +206,7 @@ async function yukle() {
     var bi = await api('/api/rooms'), oz = await api('/api/summary?room=all' + sn), ad = bi.map(function (o) { return o.room; });
     if (!S.akt || (ad.indexOf(S.akt) < 0 && EX.indexOf(S.akt) < 0)) S.akt = ad.length ? bi.slice().sort(function (x, y) { return y.son_ts - x.son_ts; })[0].room : (EX[0] || null);
     var se = [], is = [], re = {toplam: 0, satirlar: []}, b = bucket();
-    if (ad.indexOf(S.akt) >= 0) { var rq = 'room=' + encodeURIComponent(S.akt) + sn; var r = await Promise.all([api('/api/series?' + rq + '&bucket=' + b), api('/api/heatmap?' + rq), api('/api/records?' + rq + '&limit=100')]); se = r[0]; is = r[1]; re = r[2]; }
+    if (ad.indexOf(S.akt) >= 0) { var rq = 'room=' + encodeURIComponent(S.akt) + sn; var r = await Promise.all([api('/api/series?' + rq + '&bucket=' + b), api('/api/heatmap?' + rq), api('/api/records?' + rq + '&limit=1000')]); se = r[0]; is = r[1]; re = r[2]; }
     D = {b: b, bilgi: bi, ozet: oz, seri: se, isi: is, kayit: re.satirlar, toplam: re.toplam}; demo = false;
   } catch (e) { demo = true; demoKur(); }
   ciz();
